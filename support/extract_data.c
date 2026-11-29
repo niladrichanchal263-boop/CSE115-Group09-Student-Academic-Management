@@ -130,3 +130,21 @@ bool parseSaleLine(const char *line, Sale *outSale) {
     *outSale = temp;
      return true;
 } 
+
+static bool writeProductLine(FILE *fp, const Product *product) {
+    if (!isValidProductRecord(product)) {
+        return false;
+    }
+    return fprintf(fp, "%d, %s, %.2f, %d\n",
+                   product->id, product->name,
+                   product->price, product->quantity) > 0;
+}
+
+static bool writeSaleLine(FILE *fp, const Sale *sale) {
+    if (!isValidSaleRecord(sale)) {
+        return false;
+    }
+    return fprintf(fp, "%d, %d, %d, %.2f, %.2f\n",
+                   sale->saleId, sale->productId, sale->quantitySold,
+                   sale->unitPrice, sale->totalAmount) > 0;
+}
