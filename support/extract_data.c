@@ -217,3 +217,35 @@ int extractProductData(const char *filePath, Product products[], int maxProducts
 
     return loadedCount;
 }
+
+bool saveProductData(const char *filePath, const Product products[], int count) {
+    FILE *fp;
+    int i;
+
+    if (filePath == NULL || products == NULL || count < 0) {
+        return false;
+    }
+
+    fp = fopen(filePath, "w");
+    if (fp == NULL) {
+        printf("[Error] Cannot open '%s' for writing. Ensure the 'data' folder exists.\n",
+               filePath);
+        return false;
+    }
+
+    for (i = 0; i < count; i++) {
+         if (!writeProductLine(fp, &products[i])) {
+             printf("[Error] Failed writing product ID %d to '%s'.\n",
+                    products[i].id, filePath);
+             fclose(fp);
+             return false;
+         }
+    }
+
+    if (fclose(fp) != 0) {
+        printf("[Error] Failed closing '%s' after save.\n", filePath);
+        return false;
+    }
+
+    return true;
+}
