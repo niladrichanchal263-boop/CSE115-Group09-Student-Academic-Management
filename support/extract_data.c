@@ -148,3 +148,72 @@ static bool writeSaleLine(FILE *fp, const Sale *sale) {
                    sale->saleId, sale->productId, sale->quantitySold,
                    sale->unitPrice, sale->totalAmount) > 0;
 }
+
+int extractProductData(const char *filePath, Product products[], int maxProducts) {
+    FILE *fp;
+    char line[MAX_LINE_LEN];
+    int loadedCount = 0;
+    int lineNumber = 0;
+    int skippedCount = 0;
+
+    if (filePath == NULL || products == NULL || maxProducts <= 0) {
+        return 0;
+    }
+
+    fp = fopen(filePath, "r");
+    if (fp == NULL) {
+        printf("[Info] '%s' not found. Starting with 0 products.\n", filePath);
+        return 0;
+    }
+
+    while (fgets(line, sizeof(line), fp) != NULL) { 
+        Product parsed;
+        lineNumber++;
+
+        if(strchr(line, '\n') == NULL && !feof(fp)) {
+           int ch;
+           while ((ch = fgetc(fp)) != '\n' && ch != EOF) {
+               /* discard */
+           }
+           printf("[Warning] Line %d in '%s' exceeded max length and was skipped.\n",
+                  lineNumber, filePath);
+           skippedCount++;
+           continue;
+        }
+
+        trimWhitespace(line);
+        if (line[0] == '\0') {
+            continue;
+        }
+
+        if (loadedCount >= maxProducts) {
+            printf("[Warning] Product capacity (%d) reached; remaining lines ignored.\n",
+                   maxProducts);
+            break;
+        }
+
+        if (!parseProductLine(line, &parsed)) {
+            printf("[Warning] Malformed product record at line %d skipped.\n", lineNumber);
+            skippedCount++;
+            continue;
+        }
+
+        if (isDuplicteProductId(products, loadedCount, parsed.id)) {
+            printf("[Warning] Duplicate product ID %d at line %d skipped.\n",
+                   parsed.id, lineNumber);
+            skippedCount++;
+            continue;
+        }
+
+        products[loadedCount++] = parsed;
+    }
+
+    fclose(fp);
+    printf("[Info] Loaded %d product(s) from '%s'", loadedCount, filePath);
+    if (skippedCount > 0) {
+        printf(" (%d invalid/duplicate line(s) skipped)", skippedCount);
+    }
+    printf(".\n");
+
+    return loadedCount;
+}
