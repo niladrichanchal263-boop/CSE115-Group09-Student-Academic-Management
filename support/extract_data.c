@@ -1,12 +1,12 @@
 #include "extract_data.h"
-#include <ctype.h> -
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 
-void clearStdinBuffer() {
+void clearStdinBuffer(void) {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF) {
-         /* discard */
+        /* discard */
     }
 }
 
@@ -32,6 +32,7 @@ void trimWhitespace(char *str) {
         memmove(str, str + start, strlen(str + start) + 1);
     }
 }
+
 bool isSafeCsvString(const char *str) {
     size_t i;
 
@@ -92,8 +93,8 @@ bool parseProductLine(const char *line, Product *outProduct) {
         return false;
     }
 
-    matched = sscanf(line, " %d, %49[^,], %lf, %d %c",
-                     &temp.id, temp.name, &temp.price, &temp.quantity, &trailing);   
+    matched = sscanf(line, " %d , %49[^,] , %lf , %d %c",
+                     &temp.id, temp.name, &temp.price, &temp.quantity, &trailing);
     if (matched != 4) {
         return false;
     }
@@ -115,8 +116,8 @@ bool parseSaleLine(const char *line, Sale *outSale) {
     if (line == NULL || outSale == NULL) {
         return false;
     }
-        
-    matched = sscanf(line, "%d, %d, %d, %lf, %lf %c",
+
+    matched = sscanf(line, " %d , %d , %d , %lf , %lf %c",
                      &temp.saleId, &temp.productId, &temp.quantitySold,
                      &temp.unitPrice, &temp.totalAmount, &trailing);
     if (matched != 5) {
@@ -128,14 +129,14 @@ bool parseSaleLine(const char *line, Sale *outSale) {
     }
 
     *outSale = temp;
-     return true;
-} 
+    return true;
+}
 
 static bool writeProductLine(FILE *fp, const Product *product) {
     if (!isValidProductRecord(product)) {
         return false;
     }
-    return fprintf(fp, "%d, %s, %.2f, %d\n",
+    return fprintf(fp, "%d,%s,%.2f,%d\n",
                    product->id, product->name,
                    product->price, product->quantity) > 0;
 }
@@ -144,7 +145,7 @@ static bool writeSaleLine(FILE *fp, const Sale *sale) {
     if (!isValidSaleRecord(sale)) {
         return false;
     }
-    return fprintf(fp, "%d, %d, %d, %.2f, %.2f\n",
+    return fprintf(fp, "%d,%d,%d,%.2f,%.2f\n",
                    sale->saleId, sale->productId, sale->quantitySold,
                    sale->unitPrice, sale->totalAmount) > 0;
 }
@@ -166,19 +167,19 @@ int extractProductData(const char *filePath, Product products[], int maxProducts
         return 0;
     }
 
-    while (fgets(line, sizeof(line), fp) != NULL) { 
+    while (fgets(line, sizeof(line), fp) != NULL) {
         Product parsed;
         lineNumber++;
 
-        if(strchr(line, '\n') == NULL && !feof(fp)) {
-           int ch;
-           while ((ch = fgetc(fp)) != '\n' && ch != EOF) {
-               /* discard */
-           }
-           printf("[Warning] Line %d in '%s' exceeded max length and was skipped.\n",
-                  lineNumber, filePath);
-           skippedCount++;
-           continue;
+        if (strchr(line, '\n') == NULL && !feof(fp)) {
+            int ch;
+            while ((ch = fgetc(fp)) != '\n' && ch != EOF) {
+                /* discard */
+            }
+            printf("[Warning] Line %d in '%s' exceeded max length and was skipped.\n",
+                   lineNumber, filePath);
+            skippedCount++;
+            continue;
         }
 
         trimWhitespace(line);
@@ -198,7 +199,7 @@ int extractProductData(const char *filePath, Product products[], int maxProducts
             continue;
         }
 
-        if (isDuplicteProductId(products, loadedCount, parsed.id)) {
+        if (isDuplicateProductId(products, loadedCount, parsed.id)) {
             printf("[Warning] Duplicate product ID %d at line %d skipped.\n",
                    parsed.id, lineNumber);
             skippedCount++;
@@ -234,12 +235,106 @@ bool saveProductData(const char *filePath, const Product products[], int count) 
     }
 
     for (i = 0; i < count; i++) {
-         if (!writeProductLine(fp, &products[i])) {
-             printf("[Error] Failed writing product ID %d to '%s'.\n",
-                    products[i].id, filePath);
-             fclose(fp);
-             return false;
-         }
+        if (!writeProductLine(fp, &products[i])) {
+            printf("[Error] Failed writing product ID %d to '%s'.\n",
+                   products[i].id, filePath);
+            fclose(fp);
+            return false;
+        }
+    }
+
+    if (fclose(fp) != 0) {
+        printf("[Error] Failed closing '%s' after save.\n", filePath);
+        return false;
+    }
+
+    return true;
+}
+
+int extractSalesData(const char *filePath, Sale sales[], int maxSales) {
+    FILE *fp;
+    char line[MAX_LINE_LEN];
+    int loadedCount = 0;
+    int lineNumber = 0;
+    int skippedCount = 0;
+
+    if (filePath == NULL || sales == NULL || maxSales <= 0) {
+        return 0;
+    }
+
+    fp = fopen(filePath, "r");
+    if (fp == NULL) {
+        printf("[Info] '%s' not found. Starting with 0 sales.\n", filePath);
+        return 0;
+    }
+
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        Sale parsed;
+        lineNumber++;
+
+        if (strchr(line, '\n') == NULL && !feof(fp)) {
+            int ch;
+            while ((ch = fgetc(fp)) != '\n' && ch != EOF) {
+                /* discard */
+            }
+            printf("[Warning] Line %d in '%s' exceeded max length and was skipped.\n",
+                   lineNumber, filePath);
+            skippedCount++;
+            continue;
+        }
+
+        trimWhitespace(line);
+        if (line[0] == '\0') {
+            continue;
+        }
+
+        if (loadedCount >= maxSales) {
+            printf("[Warning] Sales capacity (%d) reached; remaining lines ignored.\n",
+                   maxSales);
+            break;
+        }
+
+        if (!parseSaleLine(line, &parsed)) {
+            printf("[Warning] Malformed sale record at line %d skipped.\n", lineNumber);
+            skippedCount++;
+            continue;
+        }
+
+        sales[loadedCount++] = parsed;
+    }
+
+    fclose(fp);
+    printf("[Info] Loaded %d sale(s) from '%s'", loadedCount, filePath);
+    if (skippedCount > 0) {
+        printf(" (%d invalid line(s) skipped)", skippedCount);
+    }
+    printf(".\n");
+
+    return loadedCount;
+}
+
+bool saveSalesData(const char *filePath, const Sale sales[], int count) {
+    FILE *fp;
+    int i;
+
+    if (filePath == NULL || sales == NULL || count < 0) {
+        return false;
+    }
+
+    fp = fopen(filePath, "w");
+    if (fp == NULL) {
+        printf("[Error] Cannot open '%s' for writing. Ensure the 'data' folder exists.\n",
+               filePath);
+        return false;
+    }
+
+    for (i = 0; i < count; i++) {
+        if (!writeSaleLine(fp, &sales[i])) {
+            printf("[Error] Failed writing sale ID %d to '%s'.\n",
+                   sales[i].saleId, filePath);
+            fclose(fp);
+            return false;
+        }
     }
 
     if (fclose(fp) != 0) {
