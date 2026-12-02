@@ -1,6 +1,6 @@
 # Quality Assurance & Test Plan — Inventory & Sales Manager
 **Course:** CSE115 | **Group:** 09 | **QA & Persistence Owner:** Gourav Saha  
-**Environment:** Windows 11, Code::Blocks (GNU GCC Compiler)
+**Environment:** Windows 10/11, Code::Blocks (GNU GCC Compiler)
 
 > **Note:** Tests remain `Pending` until executed on the compiled binary.
 
