@@ -1,31 +1,8 @@
 #ifndef EXTRACT_DATA_H
 #define EXTRACT_DATA_H
 
-#include <stdbool.h>
+#include "shared_data.h"
 #include <stddef.h>
-
-#define MAX_PRODUCTS 100
-#define MAX_SALES 500
-#define MAX_NAME_LEN 50
-#define MAX_LINE_LEN 256
-
-#define PRODUCTS_FILE_PATH "data/products.txt"
-#define SALES_FILE_PATH "data/sales.txt"
-
-typedef struct {
-    int id;
-    char name[MAX_NAME_LEN];
-    double price;
-    int quantity;
-} Product;
-
-typedef struct {
-    int saleId;
-    int productId;
-    int quantitySold;
-    double unitPrice;
-    double totalAmount;
-} Sale;
 
 /* Core Persistence Functions */
 int extractProductData(const char *filePath, Product products[], int maxProducts);
