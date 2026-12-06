@@ -4,7 +4,7 @@
 
 > **Integrity Rule:** Integration tests remain `Pending` until all modules are merged into `main.c` and executed.
 
-## 1. Data Persistence Unit Tests (`support/extract_data.c` + `support/test_extract_data.c`)
+## 1. Data Persistence Unit Tests (`support/extract_data.c` + `others/test_extract_data.c`)
 | Test ID | Category | Input / Precondition | Expected Result | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **UT-01** | Missing File | `data/nonexistent_test.txt` absent | Prints first-run info message; returns `0`; no crash | PASS |
