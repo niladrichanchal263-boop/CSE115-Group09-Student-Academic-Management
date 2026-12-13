@@ -7,7 +7,7 @@
 ## 1. Data Persistence Unit Tests (`support/extract_data.c` + `others/test_extract_data.c`)
 | Test ID | Category | Input / Precondition | Expected Result | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **UT-01** | Missing File | `data/nonexistent_test.txt` absent | Prints first-run info message; returns `0`; no crash | PASS |
+| **UT-01** | Missing File | `no_such_file_qa.txt` absent | Prints first-run info message; returns `0`; no crash | PASS |
 | **UT-02** | Save Products | Save valid `Product` record | Returns `true`; writes exact CSV line | PASS |
 | **UT-03** | Reload Spaces | Reload `"Mechanical Pencil"` | Name preserves space; price `65.50` & stock `12` match | PASS |
 | **UT-04** | Save Sales | Save valid `Sale` record | Returns `true`; writes exact 5-field CSV line | PASS |
