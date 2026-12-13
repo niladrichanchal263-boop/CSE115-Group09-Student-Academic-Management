@@ -1,15 +1,13 @@
-# Module Demo: Data Persistence & Quality Assurance
+# Module Demo: Data Persistence, Sales & Quality Assurance
 **Project:** Inventory & Sales Manager (CSE115 Group 09)  
-**Author:** Gourav Saha (Data Persistence, Testing & QA)  
-**Files:** `support/shared_data.h`, `support/extract_data.h`, `support/extract_data.c`, `data/products.txt`, `data/sales.txt`, `data/Variables_format.txt`
+**Author:** Gourav Saha (Data Persistence, Sales Module, Testing & QA)  
+**Files:** `support/shared_data.h`, `support/extract_data.h`, `support/extract_data.c`, `support/sales.h`, `support/sales.c`, `data/products.txt`, `data/sales.txt`, `data/Variables_format.txt`
 
 ---
 
-## 1. What This Module Does
-Without file persistence, all inventory and sales records vanish as soon as the program exits. This module provides standalone, reusable standard-C functions (`fopen`, `fgets`, `sscanf`, `fprintf`, `fclose`) that:
-- Automatically load saved products and sales when the program starts.
-- Validate every line read from disk (handling spaces in names, missing files, blank lines, duplicate IDs, and broken rows without crashing).
-- Save updated inventory and sales history back to `data/` with write-error and close-error checking.
+## 1. What These Modules Do
+- **Data Persistence (`extract_data.c/.h`):** Automatically loads saved products and sales from `data/` at startup, validates every CSV line (handling spaces in names, missing files, blank lines, duplicate IDs, and malformed rows without crashing), and saves updated records back to disk with write/close error checks.
+- **Sales Module (`sales.c/.h`):** Handles recording sales (`recordSale`), viewing sales history (`displaySales`), and calculating total revenue (`totalRevenue`) using the shared arrays in `support/shared_data.h`. Blocks out-of-stock, oversell, zero, and negative quantities, preserves historical `unitPrice` snapshots, reduces inventory automatically, and saves both files immediately.
 
 ---
 
@@ -23,7 +21,7 @@ Without file persistence, all inventory and sales records vanish as soon as the 
        |-- Bad/dup line?  --> Prints [Warning], skips bad line, loads valid data
        |
        v
-    Inventory & Sales Modules Run in Memory (via shared_data.h)
+    Inventory (Eashfee) & Sales (Gourav) Run on Shared Arrays (shared_data.h)
        |
        v
     saveProductData() & saveSalesData()
@@ -56,14 +54,13 @@ Without file persistence, all inventory and sales records vanish as soon as the 
 
 ---
 
-## 4. Clean Integration Functions (`support/extract_data.h`)
-- `int extractProductData(const char *filePath, Product products[], int maxProducts);`
-- `bool saveProductData(const char *filePath, const Product products[], int count);`
-- `int extractSalesData(const char *filePath, Sale sales[], int maxSales);`
-- `bool saveSalesData(const char *filePath, const Sale sales[], int count);`
+## 4. Clean Integration Functions
+- **Persistence (`support/extract_data.h`):** `extractProductData()`, `saveProductData()`, `extractSalesData()`, `saveSalesData()`
+- **Sales (`support/sales.h`):** `salesMenu()`, `recordSale()`, `displaySales()`, `calculateTotalRevenue()`, `totalRevenue()`
 
 ---
 
-## 5. Quality Assurance Summary (`others/Test_plan.md`)
-- **12 Persistence Unit Tests (`UT-01`–`UT-12`):** Executed and passed via `others/test_extract_data.c` (missing files, spaces in names, malformed lines, negative stock, zero price, commas, duplicate IDs, blank lines, and unwritable paths).
-- **12 Integration Tests (`IT-01`–`IT-12`):** Ready to execute once `main.c` merges inventory, sales, and persistence modules.
+## 5. Quality Assurance Summary (`others/Test_plan.md` & `others/Gourav_Run_Output.txt`)
+- **12 Persistence Unit Tests (`UT-01`–`UT-12`):** Executed and passed via `others/test_extract_data.c`.
+- **Sales Module Checks:** Verified valid sale, exact-stock boundary sale, oversell rejection, zero/negative quantity rejection, revenue total, and restart persistence.
+- **12 Integration Tests (`IT-01`–`IT-12`):** Ready to finalize once `main.c` merges all modules on `main`.
