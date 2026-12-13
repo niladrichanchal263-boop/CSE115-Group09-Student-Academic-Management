@@ -4,10 +4,10 @@
 #include "shared_data.h"
 
 /* Core Sales Functions (uses shared products[] and sales[] arrays from main.c) */
-void salesMenu(void);
-bool recordSale(void);
-void displaySales(void);
-double calculateTotalRevenue(void);
-void totalRevenue(void);
+void salesMenu();
+bool recordSale();
+void displaySales();
+double calculateTotalRevenue();
+void totalRevenue();
 
 #endif /* SALES_H */
