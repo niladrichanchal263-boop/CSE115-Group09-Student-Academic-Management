@@ -23,7 +23,7 @@ void displayProducts(void) {
     printf("\n=========================================================================\n");
     printf("                           CURRENT INVENTORY                             \n");
     printf("=========================================================================\n");
-    printf("%-8s %-30s %-12s %-10s\n", "ID", "Name", "Price ($)", "Quantity");
+    printf("%-8s %-30s %-12s %-10s\n", "ID", "Name", "Price", "Quantity");
     printf("-------------------------------------------------------------------------\n");
 
     for (int i = 0; i < productCount; i++) {
@@ -61,6 +61,9 @@ void addProduct(void) {
         printf("[Error] Failed to read product name.\n");
         return;
     }
+    if (strchr(p.name, '\n') == NULL) {
+        clearStdinBuffer();
+    }
     trimWhitespace(p.name);
 
     if (!isSafeCsvString(p.name)) {
@@ -74,6 +77,7 @@ void addProduct(void) {
         clearStdinBuffer();
         return;
     }
+    clearStdinBuffer();
 
     printf("Enter Initial Quantity: ");
     if (scanf("%d", &p.quantity) != 1 || p.quantity < 0) {
@@ -113,7 +117,7 @@ void searchProduct(void) {
     printf("\n--- Product Found ---\n");
     printf("ID:       %d\n", products[index].id);
     printf("Name:     %s\n", products[index].name);
-    printf("Price:    $%.2f\n", products[index].price);
+    printf("Price:    %.2f\n", products[index].price);
     printf("Quantity: %d\n", products[index].quantity);
 }
 
@@ -143,6 +147,9 @@ void updateProduct(void) {
         printf("[Error] Failed to read name.\n");
         return;
     }
+    if (strchr(newName, '\n') == NULL) {
+        clearStdinBuffer();
+    }
     trimWhitespace(newName);
 
     if (!isSafeCsvString(newName)) {
@@ -150,7 +157,7 @@ void updateProduct(void) {
         return;
     }
 
-    printf("Current Price: $%.2f\nEnter New Price: ", products[index].price);
+    printf("Current Price: %.2f\nEnter New Price: ", products[index].price);
     if (scanf("%lf", &newPrice) != 1 || newPrice <= 0.0) {
         printf("[Error] Invalid price. Price must be greater than 0.\n");
         clearStdinBuffer();
@@ -178,11 +185,11 @@ void restockProduct(void) {
         clearStdinBuffer();
         return;
     }
+    clearStdinBuffer();
 
     int index = findProductById(id);
     if (index == -1) {
         printf("[Error] Product ID %d not found.\n", id);
-        clearStdinBuffer();
         return;
     }
 
