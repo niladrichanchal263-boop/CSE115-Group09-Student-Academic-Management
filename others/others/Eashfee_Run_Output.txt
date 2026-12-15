@@ -1,0 +1,63 @@
+CSE115 Section 4 - Group 09 (Inventory & Sales Manager)
+Module Run Verification: Expected vs. Actual Output
+Author: Eashfee Ahmed (ID: 2631221042)
+Modules Tested: support/inventory.h, support/inventory.c
+Environment: Windows 10/11, Code::Blocks (GNU GCC, -std=c11 -Wall -Wextra -pedantic)
+
+========================================================================
+PART 1: STARTER INPUT DATA (data/products.txt)
+========================================================================
+101, Ballpoint Pen, 15.50, 40
+102, A4 Notebook, 85.00, 25
+103, Stapler Machine, 180.00, 10
+104, Whiteboard Marker, 45.00, 30
+105, Scientific Calculator, 1250.00, 8
+
+========================================================================
+PART 2: INVENTORY MODULE TEST CASES (EXPECTED VS. ACTUAL)
+========================================================================
+
+TEST 1: Display All Products (Option 1)
+- Expected: Prints formatted table of all 5 loaded products from data/products.txt.
+- Actual:   Printed all 5 products (IDs 101 to 105) with exact names, prices, and quantities.
+- Status:   PASS
+
+TEST 2: Add New Product (Option 2)
+- Input:    ID = 106, Name = "Gel Pen", Price = 20.00, Quantity = 50
+- Expected: Adds product to shared products[] array and saves to data/products.txt.
+- Actual:   "[Success] Product 'Gel Pen' (ID 106) added and saved to disk!"
+- Status:   PASS
+
+TEST 3: Reject Duplicate Product ID (Option 2)
+- Input:    ID = 101 (already exists)
+- Expected: Rejects duplicate ID and leaves original product unchanged.
+- Actual:   "[Error] Product ID 101 already exists."
+- Status:   PASS
+
+TEST 4: Search Missing Product ID (Option 3)
+- Input:    ID = 999
+- Expected: Prints not-found error without crashing.
+- Actual:   "[Error] Product ID 999 not found."
+- Status:   PASS
+
+TEST 5: Update Product Details (Option 4)
+- Input:    ID = 102, New Name = "A4 Notebook", New Price = 100.00
+- Expected: Updates name and price in memory and saves to data/products.txt.
+- Actual:   "[Success] Product ID 102 updated and saved to disk!"
+- Status:   PASS
+
+TEST 6: Restock Product Quantity (Option 5)
+- Input:    ID = 103 (current stock 10), Add Quantity = 5
+- Expected: Increases stock from 10 to 15 and saves to data/products.txt.
+- Actual:   "[Success] Restocked 5 units. New Quantity for 'Stapler Machine': 15 (Saved to disk)."
+- Status:   PASS
+
+TEST 7: Long Product Name & Invalid Input Handling
+- Input:    55-character product name, trailing text after price ("25.00 abc"), non-numeric menu choice
+- Expected: Safely flushes stdin buffer without breaking subsequent prompts or looping infinitely.
+- Actual:   Buffer cleared cleanly; product saved and menu remained responsive.
+- Status:   PASS
+
+========================================================================
+OVERALL RESULT: ALL 7 INVENTORY MODULE CHECKS PASSED (0 ERRORS, 0 WARNINGS)
+========================================================================
