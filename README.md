@@ -1,25 +1,40 @@
-CSE115 Group 09 — Inventory & Sales Manager
+# Inventory & Sales Manager — CSE115 Group 09
 
-The selected project is Inventory & Sales Manager, implemented in Basic C. The group currently has four identified members:
-1. Niladri Das Chanchal — Group administrator, project coordinator, main integrator, primary coder, and proofreader.
-2. Eashfee Ahmed — Module developer.
-3. Gourav Saha — Module developer and testing/documentation contributor.
-4. Md. Jawad Muhib — Module developer.
+A beginner-level, menu-driven inventory and sales program written in standard C (C11).
 
+## Features
+- Add products with unique IDs
+- Display and search inventory
+- Update product name, category, price, stock, and low-stock threshold
+- Restock products
+- Record sales only when enough stock is available
+- View sales history and revenue summary
+- Low-stock report
+- Save and reload data using `inventory.csv` and `sales.csv`
+- Validate numeric input and reject duplicate product IDs / comma-containing CSV fields
 
-Project title
-Inventory & Sales Manager: A Menu-Driven Inventory and Sales Tracking System in C
-Problem statement
-Small shops and businesses need a simple way to maintain product records, monitor available stock, record sales, and calculate sales totals. Managing these tasks manually can lead to calculation errors, inaccurate stock counts, and difficulty locating product information.
+## Build and run
+From the project folder:
 
-Our project will develop a menu-driven C application that manages product information and supports basic inventory and sales operations.
-Project objectives
-The application should allow a user to:
-- Add new products with unique product IDs.
-- Display the available product inventory.
-- Search for a product using its ID.
-- Update product information and stock quantities.
-- Record sales and automatically reduce inventory.
-- Calculate the total price of a sale.
-- Generate a basic sales summary.
-- Save and reload records between program executions, if file handling is included in the agreed scope.
+```bash
+gcc -std=c11 -Wall -Wextra -pedantic main.c -o inventory_manager
+./inventory_manager
+```
+
+Windows (MinGW):
+
+```powershell
+gcc -std=c11 -Wall -Wextra -pedantic main.c -o inventory_manager.exe
+.\inventory_manager.exe
+```
+
+No third-party libraries are required. The CSV files are created in the current working directory when you save or exit. On the first run, the program starts with an empty inventory.
+
+## Important data-format limitation
+Product names, categories, and date text must not contain commas because this educational version uses simple comma-separated files rather than a full quoted-CSV parser. Do not edit the CSV files while the program is running.
+
+## Test procedure
+Use `tests/manual_test_cases.csv`. Mark a test as passed only after running it and observing the expected result. Test persistence by saving, closing, and starting the program again.
+
+## Academic integrity
+This is an integration/reference build prepared to help the group finish the project. Every member must review the source, understand the functions, run the program, correct any issues, and cite AI assistance and other sources actually used according to the course rules. Do not claim tests or individual contributions that were not performed.

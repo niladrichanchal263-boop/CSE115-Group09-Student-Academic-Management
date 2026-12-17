@@ -1,0 +1,13 @@
+Test ID,Area,Action/Input,Expected result,Actual result,Status,Tester/date
+T01,Inventory,"Add product 101 Notebook Stationery 80 10 3","Product added and shown in inventory",,,Pending,
+T02,Validation,"Add another product with ID 101","Duplicate ID rejected; no second record",,,Pending,
+T03,Search,"Search for ID 101","Correct product displayed",,,Pending,
+T04,Search,"Search for ID 999","Not-found message displayed",,,Pending,
+T05,Sales,"Sell 2 units of product 101 when stock is 10","Sale total 160; stock becomes 8",,,Pending,
+T06,Sales,"Sell 99 units when stock is 8","Sale rejected; stock unchanged",,,Pending,
+T07,Restock,"Restock product 101 by 5","Stock becomes 13",,,Pending,
+T08,Summary,"View sales summary after T05","One transaction, two units, revenue 160",,,Pending,
+T09,Low stock,"Set stock equal to threshold","Product appears in low-stock report",,,Pending,
+T10,Persistence,"Save, exit, restart","Product and sales data reload",,,Pending,
+T11,Input,"Enter letters at a numeric prompt","Error prompt repeats; program does not crash",,,Pending,
+T12,CSV validation,"Enter comma in product name or category","Input rejected",,,Pending,
