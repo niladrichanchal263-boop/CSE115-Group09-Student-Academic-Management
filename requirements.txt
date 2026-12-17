@@ -1,0 +1,5 @@
+IDE: Code::Blocks (with default GNU GCC Compiler)
+Language: Standard C
+Operating System: Windows 10 / 11
+Standard Headers Used: stdio.h, stdlib.h, string.h, ctype.h, stdbool.h
+External Libraries: None

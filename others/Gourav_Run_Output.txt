@@ -1,0 +1,60 @@
+CSE115 Section 4 - Group 09 (Inventory & Sales Manager)
+Module Run Verification: Expected vs. Actual Output
+Author: Gourav Saha (ID: 2633650042)
+Files Tested: support/extract_data.c, support/extract_data.h, support/shared_data.h, others/test_extract_data.c
+Environment: Windows 10/11, Code::Blocks (default GNU GCC Compiler)
+
+========================================================================
+PART 1: STARTER INPUT DATA (data/products.txt & data/sales.txt)
+========================================================================
+data/products.txt:
+101, Ballpoint Pen, 15.50, 40
+102, A4 Notebook, 85.00, 25
+103, Stapler Machine, 180.00, 10
+104, Whiteboard Marker, 45.00, 30
+105, Scientific Calculator, 1250.00, 8
+
+data/sales.txt:
+(empty initially)
+
+========================================================================
+PART 2: DATA PERSISTENCE UNIT TESTS (UT-01 to UT-12)
+Built and run in Code::Blocks (GNU GCC Compiler) using:
+  support/extract_data.c + others/test_extract_data.c
+========================================================================
+EXPECTED OUTPUT:
+- Compiles with 0 errors and 0 warnings
+- All 12 unit tests (UT-01 through UT-12) print [PASS]
+
+ACTUAL OUTPUT:
+[Info] 'no_such_file_qa.txt' not found. Starting with 0 products.
+[PASS] UT-01: Missing product file returns 0 safely
+[PASS] UT-02: Save product record
+[Info] Loaded 1 product(s) from 'qa_tmp_p.txt'.
+[PASS] UT-03: Reload product preserves spaces, price, stock
+[PASS] UT-04: Save sale record
+[Info] Loaded 1 sale(s) from 'qa_tmp_s.txt'.
+[PASS] UT-05: Reload sale matches all 5 fields
+[PASS] UT-06: Reject malformed CSV line
+[PASS] UT-07: Reject negative stock
+[PASS] UT-08: Reject zero price
+[PASS] UT-09: Reject comma in product name
+[Error] Cannot open 'no_such_dir_qa/products.txt' for writing. Ensure the 'data' folder exists.
+[PASS] UT-10: Return false on unwritable folder path
+[Warning] Duplicate product ID 101 at line 2 skipped.
+[Info] Loaded 1 product(s) from 'qa_tmp_dup.txt' (1 invalid/duplicate line(s) skipped).
+[PASS] UT-11: Duplicate ID skipped on load
+[Info] Loaded 0 product(s) from 'qa_tmp_empty.txt'.
+[PASS] UT-12: Empty/blank file returns 0 safely
+
+RESULT: 12/12 PASSED (Exit code: 0)
+
+========================================================================
+PART 3: SALES MODULE & FULL SYSTEM INTEGRATION (IT-01 to IT-14)
+========================================================================
+STATUS: Pending merge of main.c, support/inventory.c, support/sales.c,
+and support/extract_data.c on Dec 15.
+
+Once merged, all 14 integration test cases (covering Inventory, Sales,
+Revenue, and Restart Persistence) listed in others/Test_plan.md will be
+executed in Code::Blocks and the actual console outputs will be added here.
