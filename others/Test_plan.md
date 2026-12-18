@@ -1,7 +1,8 @@
 # Quality Assurance & Test Plan — Inventory & Sales Manager
 **Course:** CSE115 | **Group:** 09 | **QA & Persistence Owner:** Gourav Saha  
-**Environment:** Windows 10/11, Code::Blocks (GNU GCC Compiler)
-
+**Environments:**
+- `UT-01`–`UT-12`: Windows 10/11, Code::Blocks (GNU GCC Compiler)
+- `IT-01`–`IT-12` & Standalone `main.c`: Linux GCC 12.2.0 (`-std=c11 -Wall -Wextra -pedantic`, 0 errors, 0 warnings)
 
 ## 1. Data Persistence Unit Tests (`support/extract_data.c` + `others/test_extract_data.c`)
 | Test ID | Category | Input / Precondition | Expected Result | Status |
