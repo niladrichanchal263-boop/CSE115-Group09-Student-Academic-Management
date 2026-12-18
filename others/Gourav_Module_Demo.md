@@ -1,13 +1,15 @@
 # Module Demo: Data Persistence, Sales & Quality Assurance
-**Project:** Inventory & Sales Manager (CSE115 Group 09)  
-**Author:** Gourav Saha (Data Persistence, Sales Module, Testing & QA)  
-**Files:** `support/shared_data.h`, `support/extract_data.h`, `support/extract_data.c`, `support/sales.h`, `support/sales.c`, `data/products.txt`, `data/sales.txt`, `data/Variables_format.txt`
+**Project:** Inventory & Sales Manager (CSE115, Section 4 — Group 09)  
+**Author:** Gourav Saha (ID: 2633650042) — Data Persistence, Sales Module, Testing & QA  
+**Modular Files:** `support/shared_data.h`, `support/extract_data.h`, `support/extract_data.c`, `support/sales.h`, `support/sales.c`, `data/products.txt`, `data/sales.txt`, `data/Variables_format.txt`
+
+> **Submission Note:** For final submission, the team kept the standalone `main.c` build (`inventory.csv` and `sales.csv`). The modular files documented here remain in `support/` as tested component work and must not be compiled together with `main.c`.
 
 ---
 
 ## 1. What These Modules Do
-- **Data Persistence (`extract_data.c/.h`):** Automatically loads saved products and sales from `data/` at startup, validates every CSV line (handling spaces in names, missing files, blank lines, duplicate IDs, and malformed rows without crashing), and saves updated records back to disk with write/close error checks.
-- **Sales Module (`sales.c/.h`):** Handles recording sales (`recordSale`), viewing sales history (`displaySales`), and calculating total revenue (`totalRevenue`) using the shared arrays in `support/shared_data.h`. Blocks out-of-stock, oversell, zero, and negative quantities, preserves historical `unitPrice` snapshots, reduces inventory automatically, and saves both files immediately.
+- **Data Persistence (`extract_data.c/.h`):** Automatically loads saved products and sales from `data/` at startup, validates every CSV line (handling spaces in names, missing files, blank lines, duplicate product IDs, and malformed rows without crashing), and saves updated records back to disk with write/close error checks.
+- **Sales Module (`sales.c/.h`):** Handles recording sales (`recordSale`), viewing sales history (`displaySales`), and calculating total revenue (`totalRevenue`) using the shared arrays in `support/shared_data.h`. Blocks out-of-stock, oversell, zero, and negative quantities, preserves historical `unitPrice` snapshots, reduces inventory automatically, and saves both files.
 
 ---
 
@@ -54,13 +56,13 @@
 
 ---
 
-## 4. Clean Integration Functions
+## 4. Module Interfaces
 - **Persistence (`support/extract_data.h`):** `extractProductData()`, `saveProductData()`, `extractSalesData()`, `saveSalesData()`
 - **Sales (`support/sales.h`):** `salesMenu()`, `recordSale()`, `displaySales()`, `calculateTotalRevenue()`, `totalRevenue()`
 
 ---
 
-## 5. Quality Assurance Summary (`others/Test_plan.md` & `others/Gourav_Run_Output.txt`)
-- **12 Persistence Unit Tests (`UT-01`–`UT-12`):** Executed and passed via `others/test_extract_data.c`.
-- **Sales Module Checks:** Verified valid sale, exact-stock boundary sale, oversell rejection, zero/negative quantity rejection, revenue total, and restart persistence.
-- **12 Integration Tests (`IT-01`–`IT-12`):** Ready to finalize once `main.c` merges all modules on `main`.
+## 5. Quality Assurance Summary
+- **Modular Persistence Unit Tests (`UT-01`–`UT-12`):** 12/12 PASSED via `others/test_extract_data.c` in Code::Blocks (Windows GCC).
+- **Full System Integration Tests (`IT-01`–`IT-12`):** 12/12 PASSED on Linux GCC 12.2.0 using both a temporary `main()` wrapper around `support/` (not committed) and equivalent scenarios on standalone `main.c` (`MAX_PRODUCTS` is `100` in `support/` vs. `500` in `main.c`).
+- **Submitted Standalone `main.c`:** Compiled with 0 errors and 0 warnings (`-std=c11 -Wall -Wextra -pedantic`); `tests/test_smoke.py` passed 14/14 checks, `T01`–`T12` passed 12/12, and ASan/UBSan reported zero errors (Linux GCC 12.2.0).
