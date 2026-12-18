@@ -2,6 +2,11 @@
 
 A beginner-level, menu-driven inventory and sales program written in standard C (C11).
 
+## Team Members (CSE115, Section 4 — Group 09)
+- **Niladri Das Chanchal** — Project Lead & Integration Engineer
+- **Eashfee Ahmed** (ID: 2631221042) — Inventory Module Developer
+- **Gourav Saha** (ID: 2633650042) — Data Persistence, Sales Module & QA
+
 ## Features
 - Add products with unique IDs
 - Display and search inventory
