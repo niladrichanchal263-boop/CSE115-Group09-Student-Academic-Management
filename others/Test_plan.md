@@ -34,7 +34,3 @@
 | **IT-10** | Restart Reload | Exit and restart program | Reloaded `6` products, `2` sales, revenue `10255.00` | Reloaded `6` products and `3` sales identically (includes valid retry from `IT-08`) | PASS |
 | **IT-11** | Bad Menu Input | Enter `abc` at menu | Rejected in main menu, `inventoryMenu()`, and `salesMenu()` | Printed `Please enter a whole number from 0 to 10.` | PASS |
 | **IT-12** | Max Capacity | Exceed `MAX_PRODUCTS` (`100` in `support/`, `500` in `main.c`) | Rejected 101st product (`maximum capacity (100 items)`) | Rejected 501st product (`Product capacity reached.`) | PASS |
-| **IT-09** | Price Snapshot | Update ID `102` price after Sale #1 | Sale #1 keeps original `85.00` unit price | Pending |
-| **IT-10** | Restart Reload | Exit and restart program | Updated stock and sales history reload identically | Pending |
-| **IT-11** | Bad Menu Input | Enter `abc` at menu | Error printed; no infinite loop | Pending |
-| **IT-12** | Max Capacity | Add 101st product | Rejected safely; no crash | Pending |
