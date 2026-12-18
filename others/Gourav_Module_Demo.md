@@ -63,6 +63,7 @@
 ---
 
 ## 5. Quality Assurance Summary
-- **Modular Persistence Unit Tests (`UT-01`–`UT-12`):** 12/12 PASSED via `others/test_extract_data.c` in Code::Blocks (Windows GCC).
-- **Full System Integration Tests (`IT-01`–`IT-12`):** 12/12 PASSED on Linux GCC 12.2.0 using both a temporary `main()` wrapper around `support/` (not committed) and equivalent scenarios on standalone `main.c` (`MAX_PRODUCTS` is `100` in `support/` vs. `500` in `main.c`).
-- **Submitted Standalone `main.c`:** Compiled with 0 errors and 0 warnings (`-std=c11 -Wall -Wextra -pedantic`); `tests/test_smoke.py` passed 14/14 checks, `T01`–`T12` passed 12/12, and ASan/UBSan reported zero errors (Linux GCC 12.2.0).
+- **Modular Persistence Unit Tests (`UT-01`–`UT-12`):** 12/12 PASSED via `others/test_extract_data.c` in Windows Code::Blocks (GNU GCC Compiler).
+- **Full System Integration Tests (`IT-01`–`IT-12`):** 12/12 PASSED on Linux GCC 12.2.0 (`-std=c11 -Wall -Wextra -pedantic`) using both a temporary `main()` wrapper around `support/` (not committed) and equivalent scenarios on standalone `main.c`. Key `main.c` differences vs. `support/`: extra `category`, `low_stock_threshold`, and optional `date` prompts; manual save via Option `10` or `0`; `MAX_PRODUCTS` is `500` instead of `100`; out-of-stock prompts quantity before cancelling; qty `0`/`-4` re-prompts in a loop (so `IT-10` reloads `6` products and `3` sales, including the valid retry from `IT-08`).
+- **Submitted Standalone `main.c` Automated & Manual Checks:** Compiled with 0 errors and 0 warnings; `tests/test_smoke.py` passed 14/14 checks, `T01`–`T12` passed 12/12, and ASan/UBSan reported zero errors (Linux GCC 12.2.0).
+- **Windows Code::Blocks Spot-Check:** Verified startup reload (`Loaded 1 product(s) and 1 sale(s).`) and `Add Product` (ID `106`) on standalone `main.c`.
