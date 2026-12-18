@@ -1,12 +1,16 @@
 # Work Log — Gourav Saha
-**Role:** Data Persistence, Testing & QA  
-**Project:** Inventory & Sales Manager (CSE115 Group 09)
+**Student ID:** 2633650042  
+**Course:** CSE115, Section 4 | **Group:** 09  
+**Project:** Inventory & Sales Manager (C)  
+**Role:** Data Persistence, Sales Module, Testing & QA
 
 | Stage | Task Completed | Files | Status |
 | :--- | :--- | :--- | :--- |
-| Stage 1 | Defined shared `Product` and `Sale` structs and CSV rules. | `data/Variables_format.txt` | Done |
-| Stage 2 | Created starter inventory and empty sales files. | `data/products.txt`, `data/sales.txt` | Done |
-| Stage 3 | Built modular file load/save functions with error handling. | `support/extract_data.h`, `support/extract_data.c` | Done |
-| Stage 4 | Added `requirements.txt` and moved test plan to `others/`. | `requirements.txt`, `others/Test_plan.md` | Done |
-| Stage 5 | Wrote 1–2 page module demo for Data Persistence & QA. | `others/Gourav_Module_Demo.md` | Done |
-| Next | Run integration tests once all modules merge into `main.c`. | `others/Test_plan.md` | Waiting on merge |
+| Stage 1 | Defined modular `Product` and `Sale` structures and CSV format rules. | `data/Variables_format.txt` | Done |
+| Stage 2 | Created starter inventory data (5 items) and empty sales file. | `data/products.txt`, `data/sales.txt` | Done |
+| Stage 3 | Built modular file load/save functions with validation and error handling. | `support/extract_data.h`, `support/extract_data.c` | Done |
+| Stage 4 | Added `requirements.txt`, created the QA test plan, and built the persistence unit-test harness (`UT-01`–`UT-12`, 12/12 passed in Code::Blocks). | `requirements.txt`, `others/Test_plan.md`, `others/test_extract_data.c` | Done |
+| Stage 5 | Created `support/shared_data.h` (`extern` arrays/structs) and aligned persistence headers with the team layout. | `support/shared_data.h`, `support/extract_data.h` | Done |
+| Stage 6 | Took over the Sales module after a teammate left; implemented `salesMenu`, `recordSale`, `displaySales`, `calculateTotalRevenue`, and `totalRevenue`. | `support/sales.h`, `support/sales.c` | Done |
+| Stage 7 | Wrote the module demo document and recorded expected vs. actual persistence unit-test outputs. | `others/Gourav_Module_Demo.md`, `others/Gourav_Run_Output.txt` | Done |
+| Stage 8 (Dec 18–19, 2026) | Completed verification of `IT-01`–`IT-12` (temporary `support/` wrapper harness and standalone `main.c` equivalents, Linux GCC 12.2.0) and standalone `main.c` (`14/14` smoke tests, `T01`–`T12`), then aligned all four documentation files in `others/`. | `others/Gourav_Work_Log.md`, `others/Test_plan.md`, `others/Gourav_Module_Demo.md`, `others/Gourav_Run_Output.txt` | Done |
