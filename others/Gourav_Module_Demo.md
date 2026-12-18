@@ -61,7 +61,6 @@
 - **Sales (`support/sales.h`):** `salesMenu()`, `recordSale()`, `displaySales()`, `calculateTotalRevenue()`, `totalRevenue()`
 
 ---
-
 ## 5. Quality Assurance Summary
 - **Modular Persistence Unit Tests (`UT-01`–`UT-12`):** 12/12 PASSED via `others/test_extract_data.c` in Windows Code::Blocks (GNU GCC Compiler).
 - **Full System Integration Tests (`IT-01`–`IT-12`):** 12/12 PASSED on Linux GCC 12.2.0 (`-std=c11 -Wall -Wextra -pedantic`) using both a temporary `main()` wrapper around `support/` (not committed) and equivalent scenarios on standalone `main.c`. Key `main.c` differences vs. `support/`: extra `category`, `low_stock_threshold`, and optional `date` prompts; manual save via Option `10` or `0`; `MAX_PRODUCTS` is `500` instead of `100`; out-of-stock prompts quantity before cancelling; qty `0`/`-4` re-prompts in a loop (so `IT-10` reloads `6` products and `3` sales, including the valid retry from `IT-08`).
