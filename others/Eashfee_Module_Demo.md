@@ -1,7 +1,9 @@
 # Module Demo: Inventory Management
-**Project:** Inventory & Sales Manager (CSE115 Group 09)  
+**Project:** Inventory & Sales Manager (CSE115, Section 4 — Group 09)  
 **Author:** Eashfee Ahmed (ID: 2631221042) — Inventory Module Developer  
 **Files:** `support/inventory.h`, `support/inventory.c`
+
+> **Submission Note:** For final submission, the team kept the standalone `main.c` build (`inventory.csv`). The modular files documented here remain in `support/` as tested component work and must not be compiled together with `main.c`.
 
 ---
 
@@ -20,7 +22,7 @@ Key features:
 
 ## 2. Module Data Flow
 
-    Main Menu (main.c)
+    Main Menu (Modular Interface)
        |
        v
     inventoryMenu()
